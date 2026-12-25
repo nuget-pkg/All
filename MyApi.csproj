@@ -19,7 +19,7 @@
 		<TieredCompilationQuickJit>false</TieredCompilationQuickJit>
 	</PropertyGroup>
 	<PropertyGroup>
-		<DefineConstants>$(DefineConstants);USE_JSON_API</DefineConstants>
+		<DefineConstants>$(DefineConstants);GLOBAL_SYS;USE_JSON_API</DefineConstants>
 	</PropertyGroup>
 	<PropertyGroup>
 		<ApplicationIcon>./app.ico</ApplicationIcon>

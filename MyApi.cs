@@ -3,7 +3,8 @@ namespace MyApi;
 using System;
 using System.Collections.Generic;
 using Global;
-using static Global.EasyObject;
+using Core;
+using static Core.CoreObject;
 
 public class Class1
 {
@@ -26,12 +27,12 @@ static class APIHandler
 
 static class JsonApi
 {
-    public static int add2(EasyObject args)
+    public static int add2(CoreObject args)
     {
         if (args.Count != 2) throw new Exception("add2に" + args.Count + "個の引数が指定されました");
         return Api.Add2(args[0].Cast<int>(), args[1].Cast<int>());
     }
-    public static int sum(EasyObject args)
+    public static int sum(CoreObject args)
     {
         int result = 0;
         for (int i = 0; i < args.Count; i++)
@@ -40,7 +41,7 @@ static class JsonApi
         }
         return result;
     }
-    public static int system(EasyObject args)
+    public static int system(CoreObject args)
     {
         if (args.Count < 1) return -1;
         string exe = args[0].Cast<string>();
@@ -51,7 +52,7 @@ static class JsonApi
         }
         return Sys.RunCommand(exe, cmdArgs.ToArray());
     }
-    public static int echo(EasyObject args)
+    public static int echo(CoreObject args)
     {
         if (args.Count < 1) return -1;
         var x = args[0];
@@ -59,7 +60,7 @@ static class JsonApi
         Echo(x, title);
         return 0;
     }
-    public static int log(EasyObject args)
+    public static int log(CoreObject args)
     {
         if (args.Count < 1) return -1;
         var x = args[0];
